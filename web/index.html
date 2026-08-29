@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Determinism Overlay — LLM × LangGraph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- opaque command-center backdrop -->
+  <div id="matte"></div>
+
+  <!-- the illustration is drawn on canvas (flows, nodes, particles, noise) -->
+  <canvas id="stage"></canvas>
+
+  <!-- crisp DOM chrome layered over the canvas -->
+  <div class="title">
+    <span class="t-main">DETERMINISM BY CONSTRUCTION</span>
+    <span class="t-sub">a stochastic LLM, made into a deterministic system</span>
+  </div>
+
+  <!-- live telemetry / state readout (top-left glass) -->
+  <aside class="panel" id="readout">
+    <header><span class="dot"></span><h2>RUN STATE</h2><span class="mode" id="mode">AUTOPLAY</span></header>
+    <div class="kv"><label>STATUS</label><b id="r-status">—</b></div>
+    <div class="kv"><label>TEMPERATURE</label><b id="r-temp">0.70 <em>stochastic</em></b></div>
+    <div class="kv"><label>ITERATION</label><b id="r-iter">0 / 4</b></div>
+    <div class="kv"><label>GATES PASSED</label><b id="r-gates">0 / 3</b></div>
+    <div class="kv"><label>OUTPUT</label><b id="r-out">pending</b></div>
+  </aside>
+
+  <!-- the thesis (bottom glass), with a per-beat caption that narrates -->
+  <footer class="thesis">
+    <div class="caption" id="caption">A prompt enters the system.</div>
+    <div class="claim">
+      The core stays <b class="hot">probabilistic</b> — same prompt, different draws.
+      The harness around it is <b class="acc">deterministic</b>: schema contracts and
+      evaluator gates accept a draw only when it passes, and route failures back through a
+      <b class="acc">bounded refine loop</b> until it converges or escalates.
+    </div>
+  </footer>
+
+  <script src="scene.js"></script>
+</body>
+</html>
